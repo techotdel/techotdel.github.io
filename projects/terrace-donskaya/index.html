@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Терраса кафе на улице Донской в Сочи — проект ТЕХОТДЕЛ</title>
+  <meta name="description" content="Реализованный проект ТЕХОТДЕЛ: терраса кафе площадью 30 м² на улице Донской в Сочи. Панорамное раздвижное остекление, ДПК и отделка.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://techotdel.github.io/projects/terrace-donskaya/">
+  <meta name="theme-color" content="#2B2E33">
+  <meta name="color-scheme" content="light">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ТЕХОТДЕЛ">
+  <meta property="og:title" content="Терраса кафе на улице Донской в Сочи — проект ТЕХОТДЕЛ">
+  <meta property="og:description" content="Терраса кафе 30 м², построенная с нуля. Панорамное раздвижное остекление с трёх сторон и отделка ДПК.">
+  <meta property="og:url" content="https://techotdel.github.io/projects/terrace-donskaya/">
+  <meta property="og:image" content="https://techotdel.github.io/images/projects/terrace-donskaya/01-vecher.jpg">
+  <meta property="og:image:alt" content="Общий вид террасы кафе на улице Донской в Сочи вечером">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Терраса кафе на улице Донской в Сочи — проект ТЕХОТДЕЛ">
+  <meta name="twitter:description" content="Реализованный объект ТЕХОТДЕЛ: терраса кафе площадью 30 м² в Сочи.">
+  <meta name="twitter:image" content="https://techotdel.github.io/images/projects/terrace-donskaya/01-vecher.jpg">
+
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic">
+  <link rel="stylesheet" href="../../assets/style.css?v=3">
+
+  <style>
+    .case-breadcrumbs { padding-top: 18px; font-size: .9rem; color: var(--muted); }
+    .case-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .case-breadcrumbs li + li::before { content: "/"; margin-right: 8px; color: var(--muted); }
+    .case-breadcrumbs a { color: inherit; }
+    .case-intro { max-width: 58rem; }
+    .case-intro p + p { margin-top: 14px; }
+    .case-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+    .case-fact { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .case-fact span { display: block; color: var(--muted); font-size: .88rem; }
+    .case-fact strong { display: block; margin-top: 5px; font-size: 1.2rem; }
+    .case-price-note { margin-top: 14px; color: var(--muted); font-size: .9rem; }
+    .case-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .case-gallery figure { min-width: 0; margin: 0; }
+    .case-photo-button { position: relative; display: grid; place-items: center; width: 100%; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); cursor: zoom-in; }
+    .case-gallery img { display: block; width: 100%; height: 250px; object-fit: contain; transition: transform .25s ease; }
+    .case-photo-button:hover img { transform: scale(1.025); }
+    .case-photo-button:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
+    .case-photo-zoom { position: absolute; right: 10px; bottom: 10px; padding: 6px 10px; color: #fff; background: rgba(20, 22, 24, .75); border-radius: 999px; font-size: .78rem; opacity: 0; transition: opacity .2s ease; }
+    .case-photo-button:hover .case-photo-zoom, .case-photo-button:focus-visible .case-photo-zoom { opacity: 1; }
+    .case-gallery figcaption { margin-top: 9px; color: var(--muted); font-size: .9rem; }
+    .case-specs { max-width: 900px; }
+    .case-note { max-width: 900px; padding: 22px; background: var(--paper-2); border-left: 4px solid var(--wood); border-radius: 0 var(--radius) var(--radius) 0; }
+    .case-note p:last-child { margin-bottom: 0; }
+    .case-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .case-footer-links { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 18px; }
+
+    .case-lightbox[hidden] { display: none; }
+    .case-lightbox { position: fixed; inset: 0; z-index: 9999; display: grid; grid-template-rows: 1fr auto; padding: 64px 76px 22px; color: #fff; background: rgba(15, 16, 18, .96); }
+    .case-lightbox-stage { display: grid; min-height: 0; place-items: center; }
+    .case-lightbox-image { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .case-lightbox-caption { min-height: 2em; margin: 12px 0 0; text-align: center; color: rgba(255,255,255,.84); }
+    .case-lightbox-btn { position: absolute; display: grid; width: 48px; height: 48px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #fff; background: rgba(255,255,255,.14); font: inherit; font-size: 30px; line-height: 1; cursor: pointer; }
+    .case-lightbox-btn:hover { background: rgba(255,255,255,.26); }
+    .case-lightbox-close { top: 12px; right: 12px; }
+    .case-lightbox-prev { top: 50%; left: 14px; transform: translateY(-50%); }
+    .case-lightbox-next { top: 50%; right: 14px; transform: translateY(-50%); }
+    .case-lightbox-counter { position: absolute; top: 23px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.76); font-size: .9rem; }
+    html.case-lightbox-open { overflow: hidden; }
+    @media (max-width: 760px) {
+      .case-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .case-gallery img { height: 220px; }
+      .case-facts { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .case-gallery { grid-template-columns: 1fr; gap: 18px; }
+      .case-gallery img { height: auto; max-height: 300px; aspect-ratio: 16 / 10; }
+    }
+    @media (max-width: 600px) {
+      .case-lightbox { padding: 64px 12px 78px; }
+      .case-lightbox-image { max-width: 100%; max-height: 100%; }
+      .case-lightbox-prev, .case-lightbox-next { top: auto; bottom: 14px; transform: none; }
+      .case-lightbox-prev { left: 14px; }
+      .case-lightbox-next { right: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .case-gallery img, .case-photo-zoom { transition: none; } }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://techotdel.github.io/projects/terrace-donskaya/#webpage",
+        "url": "https://techotdel.github.io/projects/terrace-donskaya/",
+        "name": "Терраса кафе на улице Донской в Сочи — проект ТЕХОТДЕЛ",
+        "description": "Реализованный проект террасы кафе площадью 30 м² на улице Донской в Сочи.",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://techotdel.github.io/#website",
+          "url": "https://techotdel.github.io/",
+          "name": "ТЕХОТДЕЛ"
+        },
+        "about": { "@id": "https://techotdel.github.io/projects/terrace-donskaya/#project" },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://techotdel.github.io/images/projects/terrace-donskaya/01-vecher.jpg"
+        }
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://techotdel.github.io/projects/terrace-donskaya/#project",
+        "name": "Терраса кафе на ул. Донской",
+        "description": "Терраса кафе площадью 30 м², построенная с нуля без утепления. Панорамное раздвижное остекление с трёх сторон из закалённого стекла толщиной 10 мм.",
+        "locationCreated": {
+          "@type": "Place",
+          "name": "Сочи, ул. Донская"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "ООО «ТЕХОТДЕЛ»",
+          "url": "https://techotdel.github.io/"
+        },
+        "image": [
+          "https://techotdel.github.io/images/projects/terrace-donskaya/01-vecher.jpg",
+          "https://techotdel.github.io/images/projects/terrace-donskaya/02-front.jpg",
+          "https://techotdel.github.io/images/projects/terrace-donskaya/03-interior.jpg",
+          "https://techotdel.github.io/images/projects/terrace-donskaya/04-stvorki.jpg",
+          "https://techotdel.github.io/images/projects/terrace-donskaya/05-ugol.jpg"
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="https://techotdel.github.io/" aria-label="ТЕХОТДЕЛ — на главную">
+        <img class="brand-mark" src="../../assets/mark-inverse.svg" alt="" width="46" height="46">
+        <span class="brand-text">
+          <span class="brand-name">ТЕХОТДЕЛ</span>
+          <span class="brand-sub">строительство павильонов и террас</span>
+        </span>
+      </a>
+      <a class="btn btn-primary header-phone" href="tel:+79890802249">8 989 080-22-49</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="wrap case-breadcrumbs" aria-label="Навигационная цепочка">
+      <ol>
+        <li><a href="https://techotdel.github.io/">Главная</a></li>
+        <li><a href="https://techotdel.github.io/#projects">Проекты</a></li>
+        <li aria-current="page">Терраса кафе на Донской</li>
+      </ol>
+    </nav>
+
+    <section class="page-head">
+      <div class="wrap">
+        <h1 class="page-title">Терраса кафе на улице Донской в Сочи</h1>
+        <div class="case-intro">
+          <p>Реализованный проект ООО «ТЕХОТДЕЛ»: терраса кафе площадью 30 м² на улице Донской в Сочи. Объект построен с нуля, без утепления. Панорамное раздвижное остекление установлено с трёх сторон, для гостей и персонала предусмотрены два отдельных входа.</p>
+          <div class="case-cta">
+            <a class="btn btn-primary" href="https://techotdel.github.io/#calc">Рассчитать похожий объект</a>
+            <a class="btn btn-ghost" href="https://techotdel.github.io/terrasy/">Услуга: строительство террас</a>
+            <a class="btn btn-ghost" href="tel:+79890802249">Позвонить</a>
+          </div>
+        </div>
+        <div class="case-facts" aria-label="Основные характеристики проекта">
+          <div class="case-fact"><span>Площадь</span><strong>30 м²</strong></div>
+          <div class="case-fact"><span>Стоимость объекта</span><strong>2 100 000 ₽</strong></div>
+          <div class="case-fact"><span>Местоположение</span><strong>Сочи, ул. Донская</strong></div>
+        </div>
+        <p class="case-price-note">Стоимость относится к этому реализованному объекту. Цена нового проекта рассчитывается отдельно с учётом площади, конструкции, материалов и комплектации.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Фотографии готовой террасы</h2>
+          <p>Пять фотографий объекта: общий вид вечером, вид сбоку, входная зона и металлический каркас. Нажмите на фотографию, чтобы открыть её крупнее.</p>
+        </div>
+        <div class="case-gallery" id="case-gallery" aria-label="Фотографии террасы кафе на улице Донской">
+          <figure>
+            <button class="case-photo-button" type="button" data-photo="0" aria-label="Открыть фото: общий вид террасы вечером">
+              <img src="../../images/projects/terrace-donskaya/01-vecher.jpg" alt="Общий вид террасы кафе на улице Донской в Сочи вечером" width="1388" height="1120" loading="lazy" decoding="async">
+              <span class="case-photo-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Общий вид террасы вечером</figcaption>
+          </figure>
+          <figure>
+            <button class="case-photo-button" type="button" data-photo="1" aria-label="Открыть фото: общий вид террасы вечером">
+              <img src="../../images/projects/terrace-donskaya/02-front.jpg" alt="Терраса кафе на улице Донской, второй общий ракурс вечером" width="1400" height="1120" loading="lazy" decoding="async">
+              <span class="case-photo-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Общий вид террасы вечером</figcaption>
+          </figure>
+          <figure>
+            <button class="case-photo-button" type="button" data-photo="2" aria-label="Открыть фото: вид сбоку">
+              <img src="../../images/projects/terrace-donskaya/03-interior.jpg" alt="Боковой вид изнутри террасы кафе с панорамным остеклением" width="1280" height="960" loading="lazy" decoding="async">
+              <span class="case-photo-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Вид сбоку</figcaption>
+          </figure>
+          <figure>
+            <button class="case-photo-button" type="button" data-photo="3" aria-label="Открыть фото: угол у главного входа">
+              <img src="../../images/projects/terrace-donskaya/04-stvorki.jpg" alt="Угол у главного входа террасы с раздвижным остеклением" width="960" height="948" loading="lazy" decoding="async">
+              <span class="case-photo-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Угол у главного входа</figcaption>
+          </figure>
+          <figure>
+            <button class="case-photo-button" type="button" data-photo="4" aria-label="Открыть фото: каркас террасы">
+              <img src="../../images/projects/terrace-donskaya/05-ugol.jpg" alt="Металлический каркас террасы кафе на улице Донской" width="960" height="1022" loading="lazy" decoding="async">
+              <span class="case-photo-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Каркас</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Что реализовано на объекте</h2>
+          <p>Конструкция и отделка этой террасы выполнены под задачу кафе: панорамное остекление, два входа и материалы для напольного покрытия и внутренней отделки.</p>
+        </div>
+        <div class="case-specs">
+          <dl class="spec spec-compact">
+            <div class="spec-row"><dt>Площадь</dt><dd>30 м²</dd></div>
+            <div class="spec-row"><dt>Утепление</dt><dd>Без утепления</dd></div>
+            <div class="spec-row"><dt>Остекление</dt><dd>Панорамное раздвижное, с трёх сторон; закалённое стекло толщиной 10 мм</dd></div>
+            <div class="spec-row"><dt>Пол и цоколь</dt><dd>Террасная доска ДПК премиум</dd></div>
+            <div class="spec-row"><dt>Отделка</dt><dd>Гибкий мрамор на глухой стене, натяжной потолок с подсветкой</dd></div>
+            <div class="spec-row"><dt>Водосток</dt><dd>По периметру</dd></div>
+            <div class="spec-row"><dt>Входы</dt><dd>Два: центральный для гостей и боковой для персонала</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Планируете похожую террасу?</h2>
+          <p>Расскажите о площадке, площади и желаемом варианте остекления. ТЕХОТДЕЛ работает в Большом Сочи; стоимость нового объекта рассчитывается индивидуально.</p>
+        </div>
+        <div class="case-cta">
+          <a class="btn btn-primary" href="https://techotdel.github.io/#calc">Рассчитать стоимость</a>
+          <a class="btn btn-ghost" href="tel:+79890802249">Позвонить: 8 989 080-22-49</a>
+          <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOLsa9ICoImr2y9E_ojTqd2kcLogcgsM1h9Z8QBLj8oALcKdDjs" target="_blank" rel="noopener">Написать в Max</a>
+        </div>
+        <div class="case-footer-links">
+          <a href="https://techotdel.github.io/terrasy/">Строительство террас</a>
+          <a href="https://techotdel.github.io/pavilony/">Строительство павильонов</a>
+          <a href="https://techotdel.github.io/navesy/">Строительство навесов</a>
+          <a href="https://techotdel.github.io/verandy/">Строительство веранд</a>
+          <a href="https://techotdel.github.io/#contacts">Контакты</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2023–2026 ООО «ТЕХОТДЕЛ». Строительство павильонов, террас, навесов и веранд в Большом Сочи.</p>
+      <p>Сочи, ул. Гагарина, 72/1 · <a href="tel:+79890802249">8 989 080-22-49</a> · <a href="mailto:Fasterman@mail.ru">Fasterman@mail.ru</a></p>
+    </div>
+  </footer>
+
+  <div class="case-lightbox" id="case-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографий террасы" hidden>
+    <span class="case-lightbox-counter" id="case-lightbox-counter" aria-live="polite"></span>
+    <button class="case-lightbox-btn case-lightbox-close" id="case-lightbox-close" type="button" aria-label="Закрыть просмотр">×</button>
+    <button class="case-lightbox-btn case-lightbox-prev" id="case-lightbox-prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <div class="case-lightbox-stage">
+      <img class="case-lightbox-image" id="case-lightbox-image" src="" alt="">
+    </div>
+    <p class="case-lightbox-caption" id="case-lightbox-caption"></p>
+    <button class="case-lightbox-btn case-lightbox-next" id="case-lightbox-next" type="button" aria-label="Следующее фото">›</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var gallery = document.getElementById('case-gallery');
+      var lightbox = document.getElementById('case-lightbox');
+      if (!gallery || !lightbox) return;
+
+      var buttons = Array.prototype.slice.call(gallery.querySelectorAll('[data-photo]'));
+      var image = document.getElementById('case-lightbox-image');
+      var caption = document.getElementById('case-lightbox-caption');
+      var counter = document.getElementById('case-lightbox-counter');
+      var closeButton = document.getElementById('case-lightbox-close');
+      var previousButton = document.getElementById('case-lightbox-prev');
+      var nextButton = document.getElementById('case-lightbox-next');
+      var current = 0;
+      var opener = null;
+
+      function show(index) {
+        current = (index + buttons.length) % buttons.length;
+        var button = buttons[current];
+        var thumb = button.querySelector('img');
+        image.src = thumb.currentSrc || thumb.src;
+        image.alt = thumb.alt;
+        caption.textContent = button.parentNode.querySelector('figcaption').textContent;
+        counter.textContent = (current + 1) + ' / ' + buttons.length;
+      }
+
+      function open(index, trigger) {
+        opener = trigger;
+        show(index);
+        lightbox.hidden = false;
+        document.documentElement.classList.add('case-lightbox-open');
+        closeButton.focus();
+      }
+
+      function close() {
+        lightbox.hidden = true;
+        image.removeAttribute('src');
+        document.documentElement.classList.remove('case-lightbox-open');
+        if (opener) opener.focus();
+      }
+
+      buttons.forEach(function (button, index) {
+        button.addEventListener('click', function () { open(index, button); });
+      });
+      closeButton.addEventListener('click', close);
+      previousButton.addEventListener('click', function () { show(current - 1); });
+      nextButton.addEventListener('click', function () { show(current + 1); });
+      lightbox.addEventListener('click', function (event) {
+        if (event.target === lightbox) close();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (lightbox.hidden) return;
+        if (event.key === 'Escape') close();
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
+      });
+
+      var touchStartX = null;
+      lightbox.addEventListener('touchstart', function (event) {
+        if (event.changedTouches && event.changedTouches.length) touchStartX = event.changedTouches[0].clientX;
+      }, { passive: true });
+      lightbox.addEventListener('touchend', function (event) {
+        if (touchStartX === null || !event.changedTouches || !event.changedTouches.length) return;
+        var delta = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(delta) > 45) show(current + (delta < 0 ? 1 : -1));
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>
