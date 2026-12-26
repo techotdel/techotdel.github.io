@@ -434,13 +434,8 @@
     $('#mobile-bar').innerHTML = callLink('btn btn-primary', 'Позвонить') +
       (hasMax ? maxLink('btn btn-ghost', 'Max') : '<a class="btn btn-ghost" href="#calc">Рассчитать</a>');
 
-    /* Разметка для поисковиков (организация) */
-    var ld = {
-      '@context': 'https://schema.org', '@type': 'GeneralContractor', name: co.name, telephone: '+' + ct.phoneLink.replace(/\D/g, ''),
-      email: ct.email, address: { '@type': 'PostalAddress', addressLocality: 'Сочи', streetAddress: ct.address.replace(/^Сочи,\s*/, ''), addressCountry: 'RU' },
-      areaServed: co.area, foundingDate: co.registered.split('.').reverse().join('-')
-    };
-    var s = document.createElement('script'); s.type = 'application/ld+json'; s.text = JSON.stringify(ld); document.head.appendChild(s);
+    /* Структурированная разметка организации находится в index.html.
+       Не добавляем второй объект организации из JavaScript, чтобы не дублировать данные. */
   }
 
   /* ---------- Калькулятор ---------- */
@@ -534,10 +529,49 @@
 
   /* ---------- Переходы между страницами (#services, #projects/office-13m ...) ---------- */
   var ids = C.nav.map(function (n) { return n.id; }).concat(['privacy']);
-  var titles = {};
-  C.nav.forEach(function (n) { titles[n.id] = n.label; });
-  titles.privacy = 'Политика конфиденциальности';
   var baseTitle = document.title, current = null;
+  var pageTitles = {
+    home: baseTitle,
+    services: C.servicesPage.title + ' в Сочи — ' + co.brand,
+    projects: C.projectsPage.title + ' — ' + co.brand,
+    calc: C.calcPage.title + ' — ' + co.brand,
+    about: C.about.title + ' — ' + co.brand,
+    contacts: C.contactsPage.title + ' — ' + co.brand,
+    privacy: C.privacy.title + ' — ' + co.brand
+  };
+  var pageDescriptions = {
+    home: C.hero.lead,
+    services: C.servicesPage.lead,
+    projects: C.projectsPage.lead,
+    calc: C.calcPage.lead,
+    about: C.about.lead,
+    contacts: C.contactsPage.lead,
+    privacy: C.privacy.paragraphs.slice(0, 2).join(' ')
+  };
+
+  function setMeta(selector, attribute, key, value) {
+    var node = document.head.querySelector(selector);
+    if (!node) {
+      node = document.createElement('meta');
+      node.setAttribute(attribute, key);
+      document.head.appendChild(node);
+    }
+    node.setAttribute('content', value);
+  }
+
+  function updatePageMetadata(id) {
+    var title = pageTitles[id] || baseTitle;
+    var description = String(pageDescriptions[id] || C.hero.lead).replace(/\s+/g, ' ').trim();
+    if (description.length > 160) {
+      description = description.slice(0, 157).replace(/\s+\S*$/, '') + '…';
+    }
+    document.title = title;
+    setMeta('meta[name="description"]', 'name', 'description', description);
+    setMeta('meta[property="og:title"]', 'property', 'og:title', title);
+    setMeta('meta[property="og:description"]', 'property', 'og:description', description);
+    setMeta('meta[name="twitter:title"]', 'name', 'twitter:title', title);
+    setMeta('meta[name="twitter:description"]', 'name', 'twitter:description', description);
+  }
 
   function route() {
     var h = location.hash.replace(/^#\/?/, '');
@@ -549,7 +583,7 @@
     if (id !== current) {
       $$('.page').forEach(function (p) { p.hidden = p.getAttribute('data-page') !== id; });
       current = id;
-      document.title = id === 'home' ? baseTitle : titles[id] + ' — ' + co.name;
+      updatePageMetadata(id);
       if (ymId && window.ym) window.ym(ymId, 'hit', location.pathname + location.hash);
     }
     $$('[data-nav]').forEach(function (a) {
