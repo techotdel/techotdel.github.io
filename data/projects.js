@@ -33,11 +33,13 @@ window.PROJECTS = [
       { label: "Входы",         value: "два: центральный для гостей, боковой для персонала" }
     ],
     gallery: [
-      { src: "images/projects/terrace-donskaya/01-vecher.jpg",  alt: "Терраса кафе, вечерний общий вид" },
-      { src: "images/projects/terrace-donskaya/02-front.jpg",   alt: "Терраса кафе, фронтальный вид" },
-      { src: "images/projects/terrace-donskaya/03-interior.jpg", alt: "Интерьер террасы" },
-      { src: "images/projects/terrace-donskaya/04-stvorki.jpg", alt: "Раздвижные створки остекления" },
-      { src: "images/projects/terrace-donskaya/05-ugol.jpg",    alt: "Терраса кафе, угловой ракурс" }
+      { src: "images/projects/terrace-donskaya/01-vecher.jpg",  alt: "Терраса кафе на улице Донской, общий вид вечером" },
+      { src: "images/projects/terrace-donskaya/02-front.jpg",   alt: "Фасад террасы кафе с панорамным остеклением" },
+      { src: "images/projects/terrace-donskaya/03-interior.jpg", alt: "Интерьер террасы кафе: столики и панорамное остекление" },
+      { src: "images/projects/terrace-donskaya/04-stvorki.jpg", alt: "Раздвижные створки остекления и пол из ДПК" },
+      { src: "images/projects/terrace-donskaya/05-ugol.jpg",    alt: "Металлокаркас террасы с кровлей и настилом пола в процессе строительства" },
+      { src: "images/projects/terrace-donskaya/06-krovlya-iznutri.jpg", alt: "Кровля террасы изнутри: металлические балки и вид на улицу" },
+      { src: "images/projects/terrace-donskaya/07-karkas-ostekleniya.jpg", alt: "Металлические стойки и балки каркаса под остекление террасы" }
     ]
   },
 
@@ -63,12 +65,13 @@ window.PROJECTS = [
       { label: "Управление",  value: "голосом через Алису: свет и отопление" }
     ],
     gallery: [
-      { src: "images/projects/office-13m/01-obshchiy.jpg",  alt: "Офисный павильон, общий вид" },
-      { src: "images/projects/office-13m/02-fasad.jpg",     alt: "Фасад и вход" },
-      { src: "images/projects/office-13m/03-ostekleniye.jpg", alt: "Витражное остекление крупно" },
-      { src: "images/projects/office-13m/04-interior.jpg",  alt: "Интерьер: пол из кварцвинила, стены, потолок" },
-      { src: "images/projects/office-13m/05-uzly.jpg",      alt: "Узел примыкания и цоколь" },
-      { src: "images/projects/office-13m/06-detali.jpg",    alt: "Водосток и подсветка" }
+      { src: "images/projects/office-13m/01-obshchiy.jpg",  alt: "Тёплый офисный павильон 13 м², общий вид" },
+      { src: "images/projects/office-13m/02-fasad.jpg",     alt: "Фасад и входная группа офисного павильона" },
+      { src: "images/projects/office-13m/03-ostekleniye.jpg", alt: "Панорамное витражное остекление офисного павильона" },
+      { src: "images/projects/office-13m/04-interior.jpg",  alt: "Интерьер офисного павильона: стены, пол из кварцвинила, освещение" },
+      { src: "images/projects/office-13m/05-uzly.jpg",      alt: "Внутренняя отделка офисного павильона: стены из панелей, трековый свет, кондиционер" },
+      { src: "images/projects/office-13m/06-teplyi-pol.jpg", alt: "Монтаж тёплого пола в офисном павильоне: нагревательные маты" },
+      { src: "images/projects/office-13m/07-otdelka-etap.jpg", alt: "Черновой этап отделки офисного павильона: каркас стен с утеплением, потолок и остекление" }
     ]
   }
 

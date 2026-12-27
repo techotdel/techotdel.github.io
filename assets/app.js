@@ -1,4 +1,4 @@
-/* ТЕХОТДЕЛ — сборка страниц из файлов в папке data/. Обычно этот файл менять не нужно. */
+﻿/* ТЕХОТДЕЛ — сборка страниц из файлов в папке data/. Обычно этот файл менять не нужно. */
 (function () {
   'use strict';
 
@@ -52,9 +52,78 @@
   document.addEventListener('click', function (e) {
     var a = e.target.closest ? e.target.closest('a') : null;
     if (!a) return;
-    if (a.getAttribute('href') && a.getAttribute('href').indexOf('tel:') === 0) goal('phone');
-    if (a.hasAttribute('data-max')) goal('max');
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('tel:') === 0) { goal('phone'); notifyClick('phone', 'Позвонить'); }
+    if (a.hasAttribute('data-max')) { goal('max'); notifyClick('max', 'Написать в Max'); }
   });
+
+  /* ---------- Отчётность: время, сессия, UTM, устройство ---------- */
+  function sessionId() {
+    try {
+      var id = sessionStorage.getItem('to_sid');
+      if (!id) { id = Math.random().toString(36).slice(2, 8) + Date.now().toString(36).slice(-4); sessionStorage.setItem('to_sid', id); }
+      return id;
+    } catch (e) { return ''; }
+  }
+  function utmParams() {
+    var q = {};
+    try { new URLSearchParams(location.search).forEach(function (v, k) { if (k.indexOf('utm_') === 0) q[k] = v; }); } catch (e) {}
+    return q;
+  }
+  function utmList() {
+    var q = utmParams();
+    return Object.keys(q).map(function (k) { return k + '=' + q[k]; }).join(', ');
+  }
+  function localTime() {
+    try {
+      return new Date().toLocaleString('ru-RU', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
+    } catch (e) { return new Date().toISOString(); }
+  }
+  function deviceType() {
+    return (window.matchMedia && window.matchMedia('(max-width: 760px)').matches) ? 'телефон/планшет' : 'компьютер';
+  }
+  function w3Key() { return String((S.forms && S.forms.web3formsKey) || '').trim(); }
+  function w3Send(payload, keepalive) {
+    var key = w3Key();
+    if (!key) return Promise.resolve({ ok: false, skipped: true });
+    payload.access_key = key;
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify(payload)
+    };
+    if (keepalive) opts.keepalive = true;      // чтобы запрос не пропал при переходе в телефон/Max
+    return fetch('https://api.web3forms.com/submit', opts).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        return { ok: r.ok && j.success !== false, data: j };
+      });
+    }, function () { return { ok: false }; });
+  }
+  /* Письмо-уведомление о клике «Позвонить» / «Написать в Max»: кто, когда, какая страница, откуда пришёл */
+  var lastClickSig = '';
+  function notifyClick(kind, label) {
+    if (!S.forms || S.forms.notifyClicks === false || !w3Key()) return;
+    var sig = kind + '|' + location.pathname + '|' + location.hash;
+    var now = Date.now();
+    if (lastClickSig && lastClickSig.split('@')[0] === sig && now - Number(lastClickSig.split('@')[1]) < 2000) return;
+    lastClickSig = sig + '@' + now;
+    w3Send({
+      subject: (S.forms.subjectClick || 'Клик по кнопке на сайте') + ' — «' + label + '»',
+      from_name: 'Сайт ' + co.brand,
+      what: kind === 'phone' ? 'Нажал(а) «Позвонить» — открывается звонок на ' + ct.phone : 'Нажал(а) «Написать в Max» — открывается чат в Max',
+      page: location.pathname + location.hash,
+      page_title: document.title,
+      time: localTime(),
+      device: deviceType(),
+      referrer: document.referrer || 'прямой заход',
+      utm: utmList() || 'нет',
+      session_id: sessionId(),
+      message: 'Посетитель нажал кнопку «' + label + '» на сайте ' + co.brand + '. ' +
+        'Страница: ' + location.pathname + location.hash + '. Время: ' + localTime() +
+        '. Устройство: ' + deviceType() + '. Источник: ' + (document.referrer || 'прямой заход') +
+        (utmList() ? '. UTM: ' + utmList() : '') + '. Сессия: ' + sessionId() + '.'
+    }, true);
+  }
 
   /* ---------- Фото: заглушка, если файла нет ---------- */
   document.addEventListener('error', function (e) {
@@ -166,47 +235,93 @@
     return '<a class="btn btn-ghost ' + (cls || '') + '" href="' + esc(S.files.estimatePdf) + '" download>Скачать пример сметы (PDF)</a>';
   }
 
-  /* ---------- Формы ---------- */
+  /* ---------- Формы (Web3Forms) ---------- */
   function typeOptions() {
     return S.forms.objectTypes.map(function (t) { return '<option>' + esc(t) + '</option>'; }).join('');
+  }
+  /* Скрытые поля: вместе с заявкой на почту уходят расчёт из калькулятора, страница, источник и время */
+  function hiddenFields(mode) {
+    return '' +
+      '<input type="hidden" name="form_name" value="' + (mode === 'calc' ? 'Калькулятор стоимости' : 'Форма на странице «Контакты»') + '">' +
+      '<input type="hidden" name="calc_area" value="">' +
+      '<input type="hidden" name="calc_package" value="">' +
+      '<input type="hidden" name="calc_package_name" value="">' +
+      '<input type="hidden" name="calc_per_m2" value="">' +
+      '<input type="hidden" name="calc_estimate" value="">' +
+      '<input type="hidden" name="calc_parameters" value="">' +
+      '<input type="hidden" name="page" value="">' +
+      '<input type="hidden" name="referrer" value="">' +
+      '<input type="hidden" name="utm" value="">' +
+      '<input type="hidden" name="device" value="">' +
+      '<input type="hidden" name="session_id" value="">' +
+      '<input type="hidden" name="submitted_at" value="">';
+  }
+  /* Honeypot: скрытое от людей поле. Боты его заполняют — такие заявки не отправляем */
+  function honeypot() {
+    return '<label class="hp" aria-hidden="true">Не заполняйте это поле' +
+      '<input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">' +
+      '<input type="text" name="website" tabindex="-1" autocomplete="off">' +
+      '</label>';
   }
   function formHtml(mode) {
     var calc = mode === 'calc';
     var btn = calc ? C.calcPage.button : C.contactsPage.submit;
     return '<form class="req-form" data-mode="' + mode + '" novalidate>' +
+      hiddenFields(mode) +
       '<div class="field"><label for="f-type-' + mode + '">Тип объекта</label><select id="f-type-' + mode + '" name="type">' + typeOptions() + '</select></div>' +
       (calc ? '' : '<div class="field"><label for="f-area-' + mode + '">Площадь, м² (если знаете)</label><input id="f-area-' + mode + '" name="area" type="number" inputmode="decimal" min="' + pr.minArea + '" step="0.5" placeholder="Например, 20"></div>') +
-      '<div class="field"><label for="f-phone-' + mode + '">Телефон</label><input id="f-phone-' + mode + '" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required></div>' +
+      '<div class="field"><label for="f-phone-' + mode + '">Телефон</label><input id="f-phone-' + mode + '" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 900 000-00-00" required aria-required="true"></div>' +
       '<div class="field"><label for="f-name-' + mode + '">Имя (по желанию)</label><input id="f-name-' + mode + '" name="name" type="text" autocomplete="given-name"></div>' +
-      '<label class="consent"><input type="checkbox" name="consent"><span>' + esc(C.form.consent) + '. <a href="#privacy">' + esc(C.form.consentLink) + '</a></span></label>' +
+      '<label class="consent"><input type="checkbox" name="consent" required><span>' + esc(C.form.consent) + '. <a href="#privacy">' + esc(C.form.consentLink) + '</a></span></label>' +
+      honeypot() +
       '<button class="btn btn-primary btn-block" type="submit">' + esc(btn) + '</button>' +
       '<div class="form-status" role="status" aria-live="polite"></div></form>';
   }
 
   var calcState = { area: pr.defaultArea, pkg: pr.defaultPackage };
 
-  function buildMessage(d) {
-    var lines = ['Заявка с сайта ' + co.brand];
-    lines.push('Тип объекта: ' + d.type);
-    if (d.area) lines.push('Площадь: ' + d.area + ' м²');
-    if (d.pkg) lines.push('Комплектация: ' + d.pkg.name);
-    if (d.estimate) lines.push('Расчёт на сайте: от ' + rub(d.estimate).replace(/\u00A0/g, ' '));
-    lines.push('Телефон: ' + d.phone);
-    if (d.name) lines.push('Имя: ' + d.name);
-    return lines.join('\n');
+  /* Заполняем скрытые поля перед отправкой (и при каждом изменении расчёта) */
+  function fillHidden(form) {
+    var mode = form.getAttribute('data-mode');
+    var f = form.elements;
+    function set(name, val) { if (f[name]) f[name].value = val == null ? '' : String(val); }
+    set('page', location.pathname + location.hash);
+    set('referrer', document.referrer || '');
+    set('utm', utmList());
+    set('device', deviceType());
+    set('session_id', sessionId());
+    set('submitted_at', localTime());
+    if (mode === 'calc') {
+      var pk = findPkg(calcState.pkg);
+      set('calc_area', calcState.area);
+      set('calc_package', pk.id);
+      set('calc_package_name', pk.name);
+      set('calc_per_m2', perM2(pk));
+      set('calc_estimate', total(calcState.area, pk));
+      set('calc_parameters', 'Комплектация «' + pk.name + '»: ' + pk.includes + '. Цена за м²: ' + num(pr.perM2) + ' ₽ × ' + coefText(pk.coef) + ' = ' + num(perM2(pk)) + ' ₽.');
+    } else {
+      var a = f.area ? String(f.area.value).replace(',', '.').trim() : '';
+      set('calc_area', a);
+    }
   }
 
-  function copyText(text) {
-    try {
-      if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return false; });
-    } catch (e) {}
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = text; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
-      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
-      var ok = document.execCommand('copy'); document.body.removeChild(ta);
-      return Promise.resolve(ok);
-    } catch (e2) { return Promise.resolve(false); }
+  function buildMessage(d) {
+    var lines = ['Заявка с сайта ' + co.brand + (d.formName ? ' — ' + d.formName : '')];
+    lines.push('Тип объекта: ' + d.type);
+    if (d.area) lines.push('Площадь: ' + d.area + ' м²');
+    if (d.pkg) {
+      lines.push('Комплектация: ' + d.pkg.name + ' (' + d.pkg.includes + ')');
+      lines.push('Цена за м²: ' + (d.pkg.coef >= 1 ? 'от ' : '≈ ') + num(perM2(d.pkg)) + ' ₽');
+      lines.push('Ориентировочная стоимость: ' + (d.pkg.coef >= 1 ? 'от ' : '≈ ') + rub(d.estimate).replace(/\u00A0/g, ' ') + ' (' + num(calcState.area) + ' м² × ' + num(pr.perM2) + ' ₽ × ' + coefText(d.pkg.coef) + ')');
+    }
+    lines.push('Телефон: ' + d.phone);
+    if (d.name) lines.push('Имя: ' + d.name);
+    lines.push('Страница: ' + location.pathname + location.hash);
+    if (utmList()) lines.push('UTM: ' + utmList());
+    if (document.referrer) lines.push('Откуда пришёл: ' + document.referrer);
+    lines.push('Устройство: ' + deviceType());
+    lines.push('Время: ' + localTime());
+    return lines.join('\n');
   }
 
   function setStatus(form, cls, html) {
@@ -217,50 +332,115 @@
 
   function bindForm(form) {
     var mode = form.getAttribute('data-mode');
+    var btn = $('button[type="submit"]', form);
+    var btnLabel = btn.textContent;
+    fillHidden(form);
+    if (form.elements.area) form.elements.area.addEventListener('input', function () { fillHidden(form); });
+
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var f = form.elements;
       var phone = f.phone.value.trim();
       var digits = phone.replace(/\D/g, '');
-      if (digits.length < 10) {
-        setStatus(form, 'err', 'Проверьте телефон: нужно минимум 10 цифр.');
-        f.phone.focus(); return;
+      if (digits.length < 10 || digits.length > 15) {
+        setStatus(form, 'err', esc(C.form.phoneError));
+        f.phone.setAttribute('aria-invalid', 'true');
+        f.phone.focus();
+        return;
       }
+      f.phone.removeAttribute('aria-invalid');
       if (!f.consent.checked) {
-        setStatus(form, 'err', 'Отметьте согласие на обработку персональных данных.');
-        f.consent.focus(); return;
+        setStatus(form, 'err', esc(C.form.consentError));
+        f.consent.focus();
+        return;
       }
-      var d = { type: f.type.value, phone: phone, name: f.name.value.trim() };
       if (mode === 'calc') {
-        var pk = findPkg(calcState.pkg);
-        d.area = calcState.area; d.pkg = pk; d.estimate = total(calcState.area, pk);
-      } else if (f.area && f.area.value) { d.area = f.area.value; }
-      var text = buildMessage(d);
-      goal('lead');
-
-      var copied = copyText(text);                    // копируем сразу, пока действует «касание»
-      if (hasMax) window.open(ct.maxUrl, '_blank', 'noopener');
-      var endpoint = S.forms.endpoint;
-      var sending = endpoint ? fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ type: d.type, area: d.area || '', phone: d.phone, name: d.name, message: text })
-      }).then(function (r) { return r.ok; }, function () { return false; }) : Promise.resolve(false);
-
-      setStatus(form, 'ok', 'Отправляем…');
-      Promise.all([copied, sending]).then(function (res) {
-        var wasCopied = res[0], wasSent = res[1];
-        if (wasSent) { setStatus(form, 'ok', esc(C.form.sent)); return; }
-        if (hasMax) {
-          setStatus(form, 'ok', esc(C.form.maxCopied) +
-            '<div class="msg-box">' + esc(text) + '</div>' +
-            '<div class="msg-actions"><button class="btn btn-ghost" type="button" data-copy>Скопировать ещё раз</button>' +
-            maxLink('btn btn-primary', 'Открыть Max') + '</div>');
-          var cb = $('[data-copy]', form);
-          if (cb) cb.addEventListener('click', function () { copyText(text).then(function (ok) { cb.textContent = ok ? 'Скопировано' : 'Выделите текст выше вручную'; }); });
+        var ca = parseFloat(String($('#calc-area').value).replace(',', '.'));
+        if (!isFinite(ca) || ca < pr.minArea || ca > 1000) {
+          setStatus(form, 'err', 'Укажите площадь от\u00A0' + pr.minArea + '\u00A0до\u00A01000\u00A0м².');
+          $('#calc-area').focus();
           return;
         }
-        setStatus(form, 'err', esc(C.form.notConnected) + ' ' + callLink('', ct.phone).replace('class=""', 'style="font-weight:800"'));
+        calcState.area = ca;
+      }
+      fillHidden(form);
+
+      /* Honeypot: бот заполнил скрытое поле — тихо показываем «успех» и ничего не отправляем */
+      if (f.botcheck.checked || (f.website && f.website.value.trim())) {
+        setStatus(form, 'ok', '<strong>' + esc(C.form.sent) + '</strong>');
+        form.reset();
+        fillHidden(form);
+        return;
+      }
+
+      if (!w3Key()) {
+        /* Ключ Web3Forms ещё не вписан в data/settings.js — честно говорим об этом и даём контакты */
+        setStatus(form, 'err', esc(C.form.notConnected) + '<div class="msg-actions">' +
+          callLink('btn btn-primary', 'Позвонить: ' + ct.phone) +
+          (hasMax ? maxLink('btn btn-ghost', 'Написать в Max') : '') + '</div>');
+        return;
+      }
+
+      var pk = mode === 'calc' ? findPkg(calcState.pkg) : null;
+      var areaVal = mode === 'calc'
+        ? String(calcState.area)
+        : (f.area && f.area.value ? String(f.area.value).replace(',', '.').trim() : '');
+      var d = {
+        formName: f.form_name ? f.form_name.value : '',
+        type: f.type.value,
+        phone: phone,
+        name: f.name.value.trim(),
+        area: areaVal,
+        pkg: pk,
+        estimate: pk ? total(calcState.area, pk) : null
+      };
+      var priceWord = pk ? (pk.coef >= 1 ? 'от ' : '≈ ') : '';
+      var text = buildMessage(d);
+
+      var payload = {
+        subject: (S.forms.subjectLead || 'Заявка с сайта') + ' — ' + d.type + (pk ? ' · расчёт ' + priceWord + rub(d.estimate).replace(/\u00A0/g, ' ') : ''),
+        from_name: 'Сайт ' + co.brand,
+        object_type: d.type,
+        phone: d.phone,
+        name: d.name,
+        area_m2: d.area,
+        package: pk ? pk.name : '',
+        package_includes: pk ? pk.includes : '',
+        price_per_m2: pk ? priceWord + num(perM2(pk)) + ' ₽' : '',
+        estimate: pk ? priceWord + rub(d.estimate).replace(/\u00A0/g, ' ') : '',
+        formula: pk ? num(calcState.area) + ' м² × ' + num(pr.perM2) + ' ₽ × ' + coefText(pk.coef) : '',
+        parameters: pk ? 'Комплектация «' + pk.name + '»: ' + pk.includes + ' (коэффициент ' + coefText(pk.coef) + ')' : '',
+        calc_area: f.calc_area ? f.calc_area.value : '',
+        calc_package: f.calc_package ? f.calc_package.value : '',
+        calc_estimate: f.calc_estimate ? f.calc_estimate.value : '',
+        page: f.page ? f.page.value : (location.pathname + location.hash),
+        time: localTime(),
+        device: deviceType(),
+        referrer: (f.referrer && f.referrer.value) || 'прямой заход',
+        utm: (f.utm && f.utm.value) || 'нет',
+        session_id: f.session_id ? f.session_id.value : '',
+        message: text
+      };
+
+      btn.disabled = true;
+      btn.textContent = C.form.sending || 'Отправка…';
+      form.setAttribute('aria-busy', 'true');
+      setStatus(form, 'ok', '');
+
+      w3Send(payload).then(function (res) {
+        btn.disabled = false;
+        btn.textContent = btnLabel;
+        form.removeAttribute('aria-busy');
+        if (res.ok) {
+          goal('lead');
+          form.reset();
+          fillHidden(form);
+          setStatus(form, 'ok', '<strong>' + esc(C.form.sent) + '</strong>');
+          return;
+        }
+        setStatus(form, 'err', esc(C.form.sendError) + '<div class="msg-actions">' +
+          callLink('btn btn-primary', 'Позвонить: ' + ct.phone) +
+          (hasMax ? maxLink('btn btn-ghost', 'Написать в Max') : '') + '</div>');
       });
     });
   }
@@ -299,9 +479,10 @@
     html += '<section class="section"><div class="wrap">' +
       '<ul class="subnav" aria-label="Быстрый переход">' + V.map(function (s) { return '<li><a href="#services/' + esc(s.id) + '">' + esc(s.title) + '</a></li>'; }).join('') + '</ul>' +
       V.map(function (s) {
-        return '<article class="service" id="services-' + esc(s.id) + '">' +
-          photo(s.image, 'service-photo') +
-          '<div><h3>' + esc(s.title) + '</h3><p>' + esc(s.text) + '</p><ul>' + s.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
+        var hasImg = !!(s.image && s.image.src);
+        return '<article class="service' + (hasImg ? '' : ' no-photo') + '" id="services-' + esc(s.id) + '">' +
+          (hasImg ? photo(s.image, 'service-photo') : '') +
+          '<div><h2>' + esc(s.title) + '</h2><p>' + esc(s.text) + '</p><ul>' + s.points.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' +
           '<a class="btn btn-dark" href="#calc">Рассчитать стоимость</a></div></article>';
       }).join('') + '</div></section>';
     html += '<section class="section section-alt"><div class="wrap"><div class="section-head"><h2>' + esc(SP.packagesTitle) + '</h2><p>' + esc(SP.packagesLead) + '</p></div>' + packagesBlock() + '</div></section>';
@@ -365,9 +546,11 @@
       '<dl class="spec spec-compact">' + facts.map(function (f) { return '<div class="spec-row"><dt>' + esc(f.k) + '</dt><dd>' + esc(f.v) + '</dd></div>'; }).join('') + '</dl></div>' +
       photo(A.teamPhoto, 'team-photo') + '</div></section>';
     html += videoBlock();
+    var hasDocPhotos = A.documents.some(function (d) { return d.src; });
     html += '<section class="section section-alt"><div class="wrap"><div class="section-head"><h2>' + esc(A.docsTitle) + '</h2><p>' + esc(A.docsLead) + '</p></div>' +
-      '<div class="docs" data-gallery>' + A.documents.map(function (d) {
-        return '<div class="doc"><button class="g-item" type="button" aria-label="Открыть: ' + esc(d.title) + '">' + photo(d) + '</button><h3>' + esc(d.title) + '</h3></div>';
+      '<div class="docs"' + (hasDocPhotos ? ' data-gallery' : '') + '>' + A.documents.map(function (d) {
+        var media = d.src ? '<button class="g-item" type="button" aria-label="Открыть: ' + esc(d.title) + '">' + photo(d) + '</button>' : '';
+        return '<div class="doc">' + media + '<h3>' + esc(d.title) + '</h3>' + (d.text ? '<p>' + esc(d.text) + '</p>' : '') + '</div>';
       }).join('') + '</div>' + estimateBtn('docs-btn') + '</div></section>';
     html += '<section class="section"><div class="wrap"><div class="section-head"><h2>' + esc(A.requisitesTitle) + '</h2></div>' + requisites() + '</div></section>';
     html += ctaBlock();
@@ -395,11 +578,13 @@
       '<li><span class="k">Почта</span><span class="v"><a href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + '</a></span></li>' +
       '<li><span class="k">Офис</span><span class="v">' + esc(ct.address) + '</span><span>' + esc(ct.addressNote) + '</span></li>' +
       (ct.workHours ? '<li><span class="k">График работы</span><span class="v">' + esc(ct.workHours) + '</span></li>' : '') + '</ul>';
-    var map = ct.mapEmbedUrl
-      ? '<div class="map-box"><iframe src="' + esc(ct.mapEmbedUrl) + '" title="Карта: ' + esc(ct.address) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>'
-      : '<div class="map-box"><div class="map-fallback"><strong>' + esc(ct.address) + '</strong>' +
+    var mapLinks = '<p class="map-links"><a href="' + yandex + '" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a> · <a href="' + gis + '" target="_blank" rel="noopener">Открыть в 2ГИС</a></p>';
+    var map = '<div class="map-box">' + (ct.mapEmbedUrl
+      ? '<iframe src="' + esc(ct.mapEmbedUrl) + '" title="Карта: ' + esc(ct.address) + '" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>'
+      : '<div class="map-fallback"><strong>' + esc(ct.address) + '</strong>' +
         '<a class="btn btn-dark" href="' + yandex + '" target="_blank" rel="noopener">Открыть в Яндекс.Картах</a>' +
-        '<a class="btn btn-ghost" href="' + gis + '" target="_blank" rel="noopener">Открыть в 2ГИС</a></div></div>';
+        '<a class="btn btn-ghost" href="' + gis + '" target="_blank" rel="noopener">Открыть в 2ГИС</a></div>') + '</div>' +
+      (ct.mapEmbedUrl ? mapLinks : '');
     return '<div class="page-head"><div class="wrap"><h1 class="page-title">' + esc(K.title) + '</h1><p>' + esc(K.lead) + '</p></div></div>' +
       '<section class="section"><div class="wrap contacts-grid"><div>' + list + map + '</div>' +
       '<div class="form-card"><h2>' + esc(K.formTitle) + '</h2><p>' + esc(K.formLead) + '</p>' + formHtml('contact') + '</div></div></section>';
@@ -423,7 +608,7 @@
     }).join('');
 
     $('#footer').innerHTML = '<div class="wrap"><div class="foot-grid">' +
-      '<div class="foot-brand"><a class="brand" href="#home"><img class="brand-mark" src="assets/mark-inverse.svg" alt="" width="46" height="46">' +
+      '<div class="foot-brand"><a class="brand" href="#home"><img class="brand-mark" src="assets/mark-inverse.svg?v=2" alt="" width="46" height="46">' +
       '<span class="brand-text"><span class="brand-name">' + esc(co.brand) + '</span><span class="brand-sub">' + esc(co.descriptor) + '</span></span></a><p>' + esc(C.footer.text) + '</p></div>' +
       '<div><h2>Разделы</h2><ul>' + C.nav.map(function (n) { return '<li><a href="#' + esc(n.id) + '">' + esc(n.label) + '</a></li>'; }).join('') + '</ul></div>' +
       '<div><h2>Контакты</h2><p><a href="' + telHref + '">' + esc(ct.phone) + '</a></p><p><a href="mailto:' + esc(ct.email) + '">' + esc(ct.email) + '</a></p><p>' + esc(ct.address) + '</p>' +
@@ -446,12 +631,14 @@
     function update() {
       var a = parseFloat(String(area.value).replace(',', '.'));
       var pk = findPkg(calcState.pkg);
-      var valid = isFinite(a) && a >= pr.minArea;
+      var valid = isFinite(a) && a >= pr.minArea && a <= 1000;
       if (valid) calcState.area = a;
       $('#res-price').textContent = valid ? 'от\u00A0' + rub(total(a, pk)) : '—';
-      $('#res-formula').textContent = valid ? num(a) + '\u00A0м² × ' + num(pr.perM2) + '\u00A0₽ × ' + coefText(pk.coef) : 'Минимальная площадь — ' + pr.minArea + '\u00A0м²';
+      $('#res-formula').textContent = valid ? num(a) + '\u00A0м² × ' + num(pr.perM2) + '\u00A0₽ × ' + coefText(pk.coef) : 'Площадь — от ' + pr.minArea + ' до 1000\u00A0м²';
       $('#res-m2').textContent = (pk.coef >= 1 ? 'от\u00A0' : '≈\u00A0') + rub(perM2(pk)) + ' за м², комплектация «' + pk.name + '»';
       radios.forEach(function (r) { r.closest('.pack').classList.toggle('is-checked', r.checked); });
+      var cf = $('.req-form[data-mode="calc"]');
+      if (cf) fillHidden(cf);
     }
     area.addEventListener('input', function () {
       var a = parseFloat(String(area.value).replace(',', '.'));

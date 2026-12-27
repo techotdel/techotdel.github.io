@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
@@ -16,19 +16,16 @@
   <meta property="og:title" content="Строительство веранд в Сочи под ключ — ТЕХОТДЕЛ">
   <meta property="og:description" content="Веранды для домов и кафе в Большом Сочи: остекление, пол из ДПК и отделка по выбранной комплектации.">
   <meta property="og:url" content="https://techotdel.github.io/verandy/">
-  <meta property="og:image" content="https://techotdel.github.io/images/og.jpg">
-  <meta property="og:image:alt" content="ТЕХОТДЕЛ — строительство павильонов, террас, навесов и веранд">
+  <meta property="og:image" content="https://techotdel.github.io/images/veranda-lazurny-bereg/01-vecher.jpg">
+  <meta property="og:image:alt" content="Остеклённая веранда в КП «Лазурный берег»: панорамные двери и вид на море">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Строительство веранд в Сочи под ключ — ТЕХОТДЕЛ">
   <meta name="twitter:description" content="Веранды для домов и кафе в Большом Сочи: остекление, пол из ДПК и отделка по комплектации.">
-  <meta name="twitter:image" content="https://techotdel.github.io/images/og.jpg">
+  <meta name="twitter:image" content="https://techotdel.github.io/images/veranda-lazurny-bereg/01-vecher.jpg">
 
-  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap&subset=cyrillic">
-  <link rel="stylesheet" href="../assets/style.css?v=3">
+  <link rel="icon" href="../assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../assets/style.css?v=5">
 
   <style>
     .seo-breadcrumbs { padding-top: 18px; font-size: .9rem; color: var(--muted); }
@@ -46,6 +43,38 @@
     .seo-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
     .seo-note { padding: 22px; background: var(--paper-2); border-left: 4px solid var(--wood); border-radius: 0 var(--radius) var(--radius) 0; }
     .seo-note p:last-child { margin-bottom: 0; }
+    /* Галерея: не более трёх фото в ряд */
+    .seo-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .seo-gallery figure { min-width: 0; margin: 0; }
+    .seo-gallery-open { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; border-radius: var(--radius); background: var(--paper-2); cursor: zoom-in; }
+    .seo-gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .25s ease; }
+    .seo-gallery-open:hover img { transform: scale(1.035); }
+    .seo-gallery-open:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
+    .seo-gallery-zoom { position: absolute; right: 10px; bottom: 10px; padding: 6px 10px; color: #fff; background: rgba(20, 22, 24, .72); border-radius: 999px; font-size: .78rem; opacity: 0; transition: opacity .2s ease; }
+    .seo-gallery-open:hover .seo-gallery-zoom, .seo-gallery-open:focus-visible .seo-gallery-zoom { opacity: 1; }
+    .seo-gallery figcaption { margin-top: 9px; color: var(--muted); font-size: .9rem; }
+    @media (max-width: 760px) { .seo-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; } }
+    @media (max-width: 480px) { .seo-gallery { grid-template-columns: 1fr; gap: 18px; } }
+    /* Полноэкранный просмотр фотографий */
+    .seo-lightbox[hidden] { display: none; }
+    .seo-lightbox { position: fixed; inset: 0; z-index: 9999; display: grid; grid-template-rows: 1fr auto; padding: 64px 76px 22px; color: #fff; background: rgba(15, 16, 18, .96); }
+    .seo-lightbox-stage { display: grid; min-height: 0; place-items: center; }
+    .seo-lightbox-image { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .seo-lightbox-caption { min-height: 2em; margin: 12px 0 0; text-align: center; color: rgba(255,255,255,.82); }
+    .seo-lightbox-btn { position: absolute; display: grid; width: 48px; height: 48px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #fff; background: rgba(255,255,255,.14); font: inherit; font-size: 30px; line-height: 1; cursor: pointer; }
+    .seo-lightbox-btn:hover { background: rgba(255,255,255,.26); }
+    .seo-lightbox-close { top: 12px; right: 12px; }
+    .seo-lightbox-prev { top: 50%; left: 14px; transform: translateY(-50%); }
+    .seo-lightbox-next { top: 50%; right: 14px; transform: translateY(-50%); }
+    .seo-lightbox-counter { position: absolute; top: 23px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.76); font-size: .9rem; }
+    html.seo-lightbox-open { overflow: hidden; }
+    @media (max-width: 600px) {
+      .seo-lightbox { padding: 64px 12px 78px; }
+      .seo-lightbox-prev, .seo-lightbox-next { top: auto; bottom: 14px; transform: none; }
+      .seo-lightbox-prev { left: 14px; }
+      .seo-lightbox-next { right: 14px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .seo-gallery img, .seo-gallery-zoom { transition: none; } }
     .seo-footer-links { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 18px; }
   </style>
 
@@ -100,8 +129,8 @@
 
   <header class="site-header">
     <div class="wrap header-in">
-      <a class="brand" href="https://techotdel.github.io/" aria-label="ТЕХОТДЕЛ — на главную">
-        <img class="brand-mark" src="../assets/mark-inverse.svg" alt="" width="46" height="46">
+      <a class="brand" href="../index.html" aria-label="ТЕХОТДЕЛ — на главную">
+        <img class="brand-mark" src="../assets/mark-inverse.svg?v=2" alt="" width="46" height="46">
         <span class="brand-text">
           <span class="brand-name">ТЕХОТДЕЛ</span>
           <span class="brand-sub">строительство павильонов</span>
@@ -114,7 +143,7 @@
   <main id="main" tabindex="-1">
     <nav class="wrap seo-breadcrumbs" aria-label="Навигационная цепочка">
       <ol>
-        <li><a href="https://techotdel.github.io/">Главная</a></li>
+        <li><a href="../index.html">Главная</a></li>
         <li aria-current="page">Строительство веранд</li>
       </ol>
     </nav>
@@ -122,11 +151,11 @@
     <section class="page-head">
       <div class="wrap">
         <h1 class="page-title">Строительство веранд в Сочи под ключ</h1>
-        <p>ООО «ТЕХОТДЕЛ» строит веранды для домов и кафе в Большом Сочи. В зависимости от задачи в конструкцию можно включить остекление, пол из террасной доски ДПК и отделку по выбранной комплектации. Состав работ и решение для конкретного объекта согласовываются перед подготовкой сметы.</p>
+        <p>ООО «ТЕХОТДЕЛ» строит веранды для домов и кафе в Большом Сочи. В проект можно включить остекление, пол из ДПК и отделку по выбранной комплектации. Состав работ согласуем при расчёте.</p>
         <div class="seo-cta">
-          <a class="btn btn-primary" href="https://techotdel.github.io/#calc">Рассчитать стоимость</a>
+          <a class="btn btn-primary" href="../index.html#calc">Рассчитать стоимость</a>
           <a class="btn btn-ghost" href="tel:+79890802249">Позвонить</a>
-          <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOLsa9ICoImr2y9E_ojTqd2kcLogcgsM1h9Z8QBLj8oALcKdDjs" target="_blank" rel="noopener">Написать в Max</a>
+          <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOLsa9ICoImr2y9E_ojTqd2kcLogcgsM1h9Z8QBLj8oALcKdDjs" target="_blank" rel="noopener" data-max>Написать в Max</a>
         </div>
       </div>
     </section>
@@ -135,23 +164,23 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Веранды для дома и кафе</h2>
-          <p>Назначение веранды влияет на её размеры, остекление, напольное покрытие и отделку. Эти параметры подбираются под место установки и пожелания заказчика.</p>
+          <p>Размеры, остекление, пол и отделку подбираем под место установки и ваши пожелания.</p>
         </div>
         <div class="seo-grid">
           <article class="seo-card">
             <h3>Веранда у дома</h3>
-            <p>Дополнительное пространство рядом с домом. При обсуждении проекта можно определить, требуется ли остекление, какое напольное покрытие использовать и какая отделка нужна.</p>
+            <p>Веранда рядом с домом. При расчёте решаем, нужно ли остекление, какой сделать пол и отделку.</p>
             <ul>
-              <li>Планирование под доступную площадь</li>
+              <li>Размер под вашу площадку</li>
               <li>Остекление по задаче</li>
               <li>Пол из ДПК и отделка по комплектации</li>
             </ul>
           </article>
           <article class="seo-card">
             <h3>Веранда для кафе</h3>
-            <p>Пространство для посетителей заведения. Решение по остеклению, полу и отделке согласовывается с учётом назначения площадки.</p>
+            <p>Веранда для гостей кафе или ресторана. Остекление, пол и отделку подбираем под задачу.</p>
             <ul>
-              <li>Открытый или остеклённый формат — по задаче</li>
+              <li>Открытая или остеклённая — как нужно</li>
               <li>Напольное покрытие из ДПК</li>
               <li>Отделка по выбранной комплектации</li>
             </ul>
@@ -163,25 +192,72 @@
     <section class="section section-alt">
       <div class="wrap">
         <div class="section-head">
+          <h2>Пример: остеклённая веранда в КП «Лазурный берег»</h2>
+          <p>Фото с нашего объекта в Большом Сочи. Веранда у дома с панорамным складным остеклением: створки открываются, и веранда превращается в открытую площадку с видом на море.</p>
+        </div>
+        <div class="seo-gallery" id="veranda-gallery" aria-label="Фотографии остеклённой веранды в КП «Лазурный берег»">
+          <figure>
+            <button class="seo-gallery-open" type="button" data-photo="0" aria-label="Увеличить фото: общий вид веранды вечером">
+              <img src="../images/veranda-lazurny-bereg/01-vecher.jpg" alt="Остеклённая веранда с панорамными дверями и видом на море вечером, КП «Лазурный берег»" width="1080" height="675" loading="lazy" decoding="async">
+              <span class="seo-gallery-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Общий вид вечером: остекление и вид на море</figcaption>
+          </figure>
+          <figure>
+            <button class="seo-gallery-open" type="button" data-photo="1" aria-label="Увеличить фото: складные створки веранды на закате">
+              <img src="../images/veranda-lazurny-bereg/02-zakat.jpg" alt="Складные стеклянные двери веранды на закате, КП «Лазурный берег»" width="617" height="1104" loading="lazy" decoding="async">
+              <span class="seo-gallery-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Складные створки остекления на закате</figcaption>
+          </figure>
+          <figure>
+            <button class="seo-gallery-open" type="button" data-photo="2" aria-label="Увеличить фото: створки панорамного остекления крупным планом">
+              <img src="../images/veranda-lazurny-bereg/03-stvorki.jpg" alt="Створки панорамного остекления веранды крупным планом" width="617" height="1104" loading="lazy" decoding="async">
+              <span class="seo-gallery-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Створки панорамного остекления крупным планом</figcaption>
+          </figure>
+          <figure>
+            <button class="seo-gallery-open" type="button" data-photo="3" aria-label="Увеличить фото: монтаж остекления веранды">
+              <img src="../images/veranda-lazurny-bereg/04-montazh.jpg" alt="Монтаж остекления веранды у дома: лестница, инструмент и устанавливаемая стеклянная дверь" width="960" height="1280" loading="lazy" decoding="async">
+              <span class="seo-gallery-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Ход работ: монтаж остекления веранды</figcaption>
+          </figure>
+        </div>
+        <div class="seo-note" style="margin-top:24px">
+          <p><strong>Что видно на фото:</strong> остеклённая веранда у частного дома — панорамные складные двери, светлая плитка на полу, плетёная мебель, выход на открытую террасу с видом на море.</p>
+          <p>Точный состав работ, материалы и стоимость зависят от вашей задачи — считаем после осмотра объекта.</p>
+        </div>
+        <div class="seo-cta">
+          <a class="btn btn-primary" href="../index.html#calc">Рассчитать стоимость</a>
+          <a class="btn btn-ghost" href="../index.html#services">Все услуги</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
           <h2>Что можно предусмотреть в проекте</h2>
-          <p>Для веранды ТЕХОТДЕЛ указывает три основных элемента: остекление, пол из ДПК и отделку по выбранной комплектации.</p>
+          <p>В веранде можно предусмотреть остекление, пол из террасной доски ДПК и отделку по выбранной комплектации.</p>
         </div>
         <div class="seo-grid">
           <article class="seo-card">
             <h3>Остекление</h3>
-            <p>Остекление помогает организовать пространство веранды. Вариант и конфигурация определяются при согласовании проекта.</p>
+            <p>Панорамное или обычное остекление — по задаче. Вариант выбираем при расчёте.</p>
           </article>
           <article class="seo-card">
             <h3>Пол из ДПК</h3>
-            <p>Террасная доска из древесно-полимерного композита может использоваться в качестве напольного покрытия веранды.</p>
+            <p>Пол из террасной доски ДПК — практичное покрытие для веранды.</p>
           </article>
           <article class="seo-card">
             <h3>Отделка</h3>
-            <p>Состав отделочных работ зависит от выбранной комплектации и фиксируется при подготовке сметы и договора.</p>
+            <p>Состав отделки зависит от комплектации и фиксируется в смете.</p>
           </article>
         </div>
         <div class="seo-note" style="margin-top:24px">
-          <p><strong>Важно:</strong> итоговый состав конструкции и работ определяется для каждого объекта отдельно. До начала работ компания уточняет задачу, осматривает место и готовит расчёт.</p>
+          <p><strong>Важно:</strong> состав конструкции и работ определяем для каждого объекта отдельно — после осмотра места и обсуждения задачи.</p>
         </div>
       </div>
     </section>
@@ -190,7 +266,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Как заказать строительство веранды</h2>
-          <p>Работа начинается с обсуждения задачи и заканчивается приёмкой выполненного объекта.</p>
+          <p>Работа идёт от обсуждения задачи до приёмки объекта.</p>
         </div>
         <dl class="spec">
           <div class="spec-row">
@@ -199,15 +275,15 @@
           </div>
           <div class="spec-row">
             <dt>2. Расчёт и договор</dt>
-            <dd>Подготавливаем смету, согласовываем состав работ и стоимость. Договорённости фиксируются в договоре, предоплата вносится по этапам.</dd>
+            <dd>Готовим смету, согласуем состав работ и стоимость. Условия фиксируем в договоре, предоплата — по этапам.</dd>
           </div>
           <div class="spec-row">
             <dt>3. Строительство и отделка</dt>
-            <dd>Выполняем согласованные работы по конструкции, остеклению, напольному покрытию и отделке.</dd>
+            <dd>Делаем каркас, остекление, пол и отделку по согласованной смете.</dd>
           </div>
           <div class="spec-row">
             <dt>4. Сдача объекта</dt>
-            <dd>После завершения работ объект принимается по акту. На выполненные работы предоставляется гарантия 12 месяцев.</dd>
+            <dd>Сдаём объект по акту. Гарантия на выполненные работы — 12 месяцев.</dd>
           </div>
         </dl>
       </div>
@@ -217,23 +293,23 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Другие направления ТЕХОТДЕЛ</h2>
-          <p>Компания также строит павильоны, террасы и навесы в Большом Сочи.</p>
+          <p>Кроме веранд, строим павильоны, террасы и навесы в Большом Сочи.</p>
         </div>
         <div class="seo-grid">
           <article class="seo-card">
             <h3>Павильоны</h3>
             <p>Торговые, офисные, производственные и жилые павильоны.</p>
-            <a href="https://techotdel.github.io/pavilony/">Подробнее о строительстве павильонов</a>
+            <a href="../pavilony/index.html">Подробнее о строительстве павильонов</a>
           </article>
           <article class="seo-card">
             <h3>Террасы</h3>
             <p>Открытые и остеклённые террасы для кафе и домов.</p>
-            <a href="https://techotdel.github.io/terrasy/">Подробнее о строительстве террас</a>
+            <a href="../terrasy/index.html">Подробнее о строительстве террас</a>
           </article>
           <article class="seo-card">
             <h3>Навесы</h3>
             <p>Навесы над входом, парковкой и зоной отдыха.</p>
-            <a href="https://techotdel.github.io/navesy/">Подробнее о строительстве навесов</a>
+            <a href="../navesy/index.html">Подробнее о строительстве навесов</a>
           </article>
         </div>
       </div>
@@ -243,22 +319,22 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Заказать строительство веранды в Сочи</h2>
-          <p>Расскажите, где планируется веранда, какую площадь вы рассматриваете и какие элементы нужны. ТЕХОТДЕЛ уточнит задачу и подготовит расчёт.</p>
+          <p>Расскажите, где будет веранда, какая площадь нужна и что хотите включить в проект. Уточним задачу и посчитаем.</p>
         </div>
         <div class="seo-copy">
-          <p>ООО «ТЕХОТДЕЛ» работает в Большом Сочи. Офис компании находится по адресу: Сочи, ул. Гагарина, 72/1. Режим работы: понедельник–пятница, с 9:00 до 18:00.</p>
+          <p>Работаем в Большом Сочи. Офис: Сочи, ул. Гагарина, 72/1, по будням с 9:00 до 18:00.</p>
           <div class="seo-cta">
             <a class="btn btn-primary" href="tel:+79890802249">Позвонить: 8 989 080-22-49</a>
-            <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOLsa9ICoImr2y9E_ojTqd2kcLogcgsM1h9Z8QBLj8oALcKdDjs" target="_blank" rel="noopener">Написать в Max</a>
-            <a class="btn btn-ghost" href="https://techotdel.github.io/#calc">Калькулятор стоимости</a>
+            <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOLsa9ICoImr2y9E_ojTqd2kcLogcgsM1h9Z8QBLj8oALcKdDjs" target="_blank" rel="noopener" data-max>Написать в Max</a>
+            <a class="btn btn-ghost" href="../index.html#calc">Калькулятор стоимости</a>
           </div>
           <div class="seo-footer-links">
-            <a href="https://techotdel.github.io/">Главная сайта</a>
-            <a href="https://techotdel.github.io/pavilony/">Павильоны</a>
-            <a href="https://techotdel.github.io/terrasy/">Террасы</a>
-            <a href="https://techotdel.github.io/navesy/">Навесы</a>
-            <a href="https://techotdel.github.io/#contacts">Контакты</a>
-            <a href="https://techotdel.github.io/#privacy">Политика обработки персональных данных</a>
+            <a href="../index.html">Главная сайта</a>
+            <a href="../pavilony/index.html">Павильоны</a>
+            <a href="../terrasy/index.html">Террасы</a>
+            <a href="../navesy/index.html">Навесы</a>
+            <a href="../index.html#contacts">Контакты</a>
+            <a href="../index.html#privacy">Политика обработки персональных данных</a>
           </div>
         </div>
       </div>
@@ -271,5 +347,88 @@
       <p>Сочи, ул. Гагарина, 72/1 · <a href="tel:+79890802249">8 989 080-22-49</a> · <a href="mailto:Fasterman@mail.ru">Fasterman@mail.ru</a></p>
     </div>
   </footer>
+  <div class="seo-lightbox" id="seo-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографий веранды" hidden>
+    <span class="seo-lightbox-counter" id="seo-lightbox-counter" aria-live="polite"></span>
+    <button class="seo-lightbox-btn seo-lightbox-close" id="seo-lightbox-close" type="button" aria-label="Закрыть просмотр">×</button>
+    <button class="seo-lightbox-btn seo-lightbox-prev" id="seo-lightbox-prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <div class="seo-lightbox-stage">
+      <img class="seo-lightbox-image" id="seo-lightbox-image" src="" alt="">
+    </div>
+    <p class="seo-lightbox-caption" id="seo-lightbox-caption"></p>
+    <button class="seo-lightbox-btn seo-lightbox-next" id="seo-lightbox-next" type="button" aria-label="Следующее фото">›</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var gallery = document.getElementById('veranda-gallery');
+      var lightbox = document.getElementById('seo-lightbox');
+      if (!gallery || !lightbox) return;
+
+      var buttons = Array.prototype.slice.call(gallery.querySelectorAll('[data-photo]'));
+      var image = document.getElementById('seo-lightbox-image');
+      var caption = document.getElementById('seo-lightbox-caption');
+      var counter = document.getElementById('seo-lightbox-counter');
+      var closeButton = document.getElementById('seo-lightbox-close');
+      var previousButton = document.getElementById('seo-lightbox-prev');
+      var nextButton = document.getElementById('seo-lightbox-next');
+      var current = 0;
+      var opener = null;
+
+      function show(index) {
+        current = (index + buttons.length) % buttons.length;
+        var button = buttons[current];
+        var thumb = button.querySelector('img');
+        image.src = thumb.currentSrc || thumb.src;
+        image.alt = thumb.alt;
+        caption.textContent = button.parentNode.querySelector('figcaption').textContent;
+        counter.textContent = (current + 1) + ' / ' + buttons.length;
+      }
+
+      function open(index, trigger) {
+        opener = trigger;
+        show(index);
+        lightbox.hidden = false;
+        document.documentElement.classList.add('seo-lightbox-open');
+        closeButton.focus();
+      }
+
+      function close() {
+        lightbox.hidden = true;
+        image.removeAttribute('src');
+        document.documentElement.classList.remove('seo-lightbox-open');
+        if (opener) opener.focus();
+      }
+
+      buttons.forEach(function (button, index) {
+        button.addEventListener('click', function () { open(index, button); });
+      });
+      closeButton.addEventListener('click', close);
+      previousButton.addEventListener('click', function () { show(current - 1); });
+      nextButton.addEventListener('click', function () { show(current + 1); });
+      lightbox.addEventListener('click', function (event) {
+        if (event.target === lightbox) close();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (lightbox.hidden) return;
+        if (event.key === 'Escape') close();
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
+      });
+
+      var touchStartX = null;
+      lightbox.addEventListener('touchstart', function (event) {
+        if (event.changedTouches && event.changedTouches.length) touchStartX = event.changedTouches[0].clientX;
+      }, { passive: true });
+      lightbox.addEventListener('touchend', function (event) {
+        if (touchStartX === null || !event.changedTouches || !event.changedTouches.length) return;
+        var delta = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(delta) > 45) show(current + (delta < 0 ? 1 : -1));
+      }, { passive: true });
+    })();
+  </script>
+  <script src="../data/settings.js?v=7"></script>
+  <script src="../assets/metrika.js?v=2"></script>
 </body>
 </html>

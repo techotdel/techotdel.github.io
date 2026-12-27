@@ -1,0 +1,4 @@
+05-ugol.jpg -- 02-front.jpg
+02-front.jpg -- 03-interior.jpg
+03-interior.jpg -- 04-stvorki.jpg
+04-stvorki.jpg -- 05-ugol.jpg

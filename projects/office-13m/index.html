@@ -1,0 +1,407 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Тёплый офисный павильон 13 м² в Сочи — проект ТЕХОТДЕЛ</title>
+  <meta name="description" content="Реализованный проект ТЕХОТДЕЛ: тёплый офисный павильон площадью 13 м² в Сочи. Металлокаркас, панорамное остекление, утепление, тёплый пол и управление светом и отоплением через Алису.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://techotdel.github.io/projects/office-13m/">
+  <meta name="theme-color" content="#2B2E33">
+  <meta name="color-scheme" content="light">
+
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="ТЕХОТДЕЛ">
+  <meta property="og:title" content="Тёплый офисный павильон 13 м² в Сочи — проект ТЕХОТДЕЛ">
+  <meta property="og:description" content="Офисный павильон под ключ площадью 13 м²: сварной металлокаркас, панорамное остекление, утепление и управление светом и отоплением через Алису.">
+  <meta property="og:url" content="https://techotdel.github.io/projects/office-13m/">
+  <meta property="og:image" content="https://techotdel.github.io/images/projects/office-13m/01-obshchiy.jpg">
+  <meta property="og:image:alt" content="Общий вид тёплого офисного павильона площадью 13 м² в Сочи">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Тёплый офисный павильон 13 м² в Сочи — проект ТЕХОТДЕЛ">
+  <meta name="twitter:description" content="Реализованный проект тёплого офисного павильона площадью 13 м² в Сочи.">
+  <meta name="twitter:image" content="https://techotdel.github.io/images/projects/office-13m/01-obshchiy.jpg">
+
+  <link rel="icon" href="../../assets/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png?v=2">
+  <link rel="stylesheet" href="../../assets/style.css?v=5">
+
+  <style>
+    .case-breadcrumbs { padding-top: 18px; font-size: .9rem; color: var(--muted); }
+    .case-breadcrumbs ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+    .case-breadcrumbs li + li::before { content: "/"; margin-right: 8px; color: var(--muted); }
+    .case-breadcrumbs a { color: inherit; }
+    .case-intro { max-width: 58rem; }
+    .case-intro p + p { margin-top: 14px; }
+    .case-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 26px; }
+    .case-fact { padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .case-fact span { display: block; color: var(--muted); font-size: .88rem; }
+    .case-fact strong { display: block; margin-top: 5px; font-size: 1.2rem; }
+    .case-price-note { margin-top: 14px; color: var(--muted); font-size: .9rem; }
+    .case-specs { max-width: 900px; }
+    .case-note { max-width: 900px; padding: 22px; background: var(--paper-2); border-left: 4px solid var(--wood); border-radius: 0 var(--radius) var(--radius) 0; }
+    .case-note p:last-child { margin-bottom: 0; }
+    .case-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .case-footer-links { display: flex; flex-wrap: wrap; gap: 12px 22px; margin-top: 18px; }
+    .case-feature-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; max-width: 900px; }
+    .case-feature { padding: 20px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); }
+    .case-feature h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .case-feature p { margin: 0; color: var(--muted); }
+    .case-gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .case-gallery figure { min-width: 0; margin: 0; }
+    .case-photo-button { position: relative; display: grid; place-items: center; width: 100%; min-height: 220px; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--paper-2); cursor: zoom-in; }
+    .case-gallery img { display: block; width: 100%; height: 250px; object-fit: contain; transition: transform .25s ease; }
+    .case-photo-button:hover img { transform: scale(1.025); }
+    .case-photo-button:focus-visible { outline: 3px solid var(--wood); outline-offset: 3px; }
+    .case-photo-zoom { position: absolute; right: 10px; bottom: 10px; padding: 6px 10px; color: #fff; background: rgba(20, 22, 24, .75); border-radius: 999px; font-size: .78rem; opacity: 0; transition: opacity .2s ease; }
+    .case-photo-button:hover .case-photo-zoom, .case-photo-button:focus-visible .case-photo-zoom { opacity: 1; }
+    .case-gallery figcaption { margin-top: 9px; color: var(--muted); font-size: .9rem; }
+    .case-lightbox[hidden] { display: none; }
+    .case-lightbox { position: fixed; inset: 0; z-index: 9999; display: grid; grid-template-rows: 1fr auto; padding: 64px 76px 22px; color: #fff; background: rgba(15, 16, 18, .96); }
+    .case-lightbox-stage { display: grid; min-height: 0; place-items: center; }
+    .case-lightbox-image { display: block; max-width: 100%; max-height: 100%; object-fit: contain; }
+    .case-lightbox-caption { min-height: 2em; margin: 12px 0 0; text-align: center; color: rgba(255,255,255,.84); }
+    .case-lightbox-btn { position: absolute; display: grid; width: 48px; height: 48px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #fff; background: rgba(255,255,255,.14); font: inherit; font-size: 30px; line-height: 1; cursor: pointer; }
+    .case-lightbox-btn:hover { background: rgba(255,255,255,.26); }
+    .case-lightbox-close { top: 12px; right: 12px; }
+    .case-lightbox-prev { top: 50%; left: 14px; transform: translateY(-50%); }
+    .case-lightbox-next { top: 50%; right: 14px; transform: translateY(-50%); }
+    .case-lightbox-counter { position: absolute; top: 23px; left: 50%; transform: translateX(-50%); color: rgba(255,255,255,.76); font-size: .9rem; }
+    html.case-lightbox-open { overflow: hidden; }
+    @media (max-width: 760px) {
+      .case-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+      .case-gallery img { height: 220px; }
+      .case-lightbox { padding: 64px 12px 78px; }
+      .case-lightbox-prev, .case-lightbox-next { top: auto; bottom: 14px; transform: none; }
+      .case-lightbox-prev { left: 14px; }
+      .case-lightbox-next { right: 14px; }
+    }
+    @media (max-width: 480px) {
+      .case-gallery { grid-template-columns: 1fr; gap: 18px; }
+      .case-gallery img { height: auto; max-height: 300px; aspect-ratio: 16 / 10; }
+    }
+    @media (prefers-reduced-motion: reduce) { .case-gallery img, .case-photo-zoom { transition: none; } }
+
+    @media (max-width: 760px) {
+      .case-facts { grid-template-columns: 1fr; }
+      .case-feature-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": "https://techotdel.github.io/projects/office-13m/#webpage",
+        "url": "https://techotdel.github.io/projects/office-13m/",
+        "name": "Тёплый офисный павильон 13 м² в Сочи — проект ТЕХОТДЕЛ",
+        "description": "Реализованный проект тёплого офисного павильона площадью 13 м² в Сочи.",
+        "inLanguage": "ru-RU",
+        "isPartOf": {
+          "@type": "WebSite",
+          "@id": "https://techotdel.github.io/#website",
+          "url": "https://techotdel.github.io/",
+          "name": "ТЕХОТДЕЛ"
+        },
+        "about": { "@id": "https://techotdel.github.io/projects/office-13m/#project" }
+      },
+      {
+        "@type": "CreativeWork",
+        "@id": "https://techotdel.github.io/projects/office-13m/#project",
+        "name": "Тёплый офисный павильон",
+        "description": "Офисный павильон площадью 13 м² со сварным металлокаркасом из профильной трубы 100×100 мм, витражным панорамным остеклением, утеплёнными стенами, тёплым полом и управлением светом и отоплением голосом через Алису.",
+        "image": [
+          "https://techotdel.github.io/images/projects/office-13m/01-obshchiy.jpg",
+          "https://techotdel.github.io/images/projects/office-13m/02-fasad.jpg",
+          "https://techotdel.github.io/images/projects/office-13m/03-ostekleniye.jpg",
+          "https://techotdel.github.io/images/projects/office-13m/04-interior.jpg",
+          "https://techotdel.github.io/images/projects/office-13m/05-uzly.jpg"
+        ],
+        "locationCreated": {
+          "@type": "Place",
+          "name": "Сочи"
+        },
+        "creator": {
+          "@type": "Organization",
+          "name": "ООО «ТЕХОТДЕЛ»",
+          "url": "https://techotdel.github.io/"
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">К содержимому</a>
+
+  <header class="site-header">
+    <div class="wrap header-in">
+      <a class="brand" href="../../index.html" aria-label="ТЕХОТДЕЛ — на главную">
+        <img class="brand-mark" src="../../assets/mark-inverse.svg?v=2" alt="" width="46" height="46">
+        <span class="brand-text">
+          <span class="brand-name">ТЕХОТДЕЛ</span>
+          <span class="brand-sub">строительство павильонов и террас</span>
+        </span>
+      </a>
+      <a class="btn btn-primary header-phone" href="tel:+79890802249">8 989 080-22-49</a>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <nav class="wrap case-breadcrumbs" aria-label="Навигационная цепочка">
+      <ol>
+        <li><a href="../../index.html">Главная</a></li>
+        <li><a href="../../index.html#projects">Проекты</a></li>
+        <li aria-current="page">Тёплый офисный павильон 13 м²</li>
+      </ol>
+    </nav>
+
+    <section class="page-head">
+      <div class="wrap">
+        <h1 class="page-title">Тёплый офисный павильон площадью 13 м² в Сочи</h1>
+        <div class="case-intro">
+          <p>Реализованный проект ООО «ТЕХОТДЕЛ»: компактный тёплый офисный павильон площадью 13 м². Основа конструкции — сварной металлокаркас из профильной трубы 100×100 мм. Для фасада использовано витражное панорамное остекление, стены утеплены минеральной плитой и облицованы металлическими фасадными панелями.</p>
+          <p>Внутри выполнена отделка панелями ЛДСП, уложен коммерческий кварцвинил и установлен натяжной потолок. Для обогрева предусмотрен тёплый пол, а свет и отопление можно управлять голосом через Алису.</p>
+          <div class="case-cta">
+            <a class="btn btn-primary" href="../../index.html#calc">Рассчитать похожий объект</a>
+            <a class="btn btn-ghost" href="../../pavilony/index.html">Услуга: строительство павильонов</a>
+            <a class="btn btn-ghost" href="tel:+79890802249">Позвонить</a>
+          </div>
+        </div>
+        <div class="case-facts" aria-label="Основные характеристики проекта">
+          <div class="case-fact"><span>Площадь</span><strong>13 м²</strong></div>
+          <div class="case-fact"><span>Стоимость объекта</span><strong>910 000 ₽</strong></div>
+          <div class="case-fact"><span>Местоположение</span><strong>Сочи</strong></div>
+        </div>
+        <p class="case-price-note">Стоимость указана для этого реализованного объекта и не является фиксированной ценой для новых заказов. Смета нового павильона зависит от размеров, материалов, остекления и комплектации.</p>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Фотографии офисного павильона</h2>
+          <p>Общий вид объекта, фасад, панорамное остекление, интерьер, внутренняя отделка, монтаж тёплого пола и черновой этап. Нажмите на фотографию, чтобы открыть её крупнее.</p>
+        </div>
+        <div class="case-gallery" id="case-gallery" aria-label="Фотографии тёплого офисного павильона">
+          <figure>
+            <button class="case-photo-button" type="button" data-photo="0" aria-label="Открыть фото: общий вид офисного павильона">
+              <img src="../../images/projects/office-13m/01-obshchiy.jpg" alt="Общий вид тёплого офисного павильона площадью 13 м² в Сочи" loading="lazy" decoding="async">
+              <span class="case-photo-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Общий вид</figcaption>
+          </figure>
+          <figure>
+            <button class="case-photo-button" type="button" data-photo="1" aria-label="Открыть фото: фасад павильона">
+              <img src="../../images/projects/office-13m/02-fasad.jpg" alt="Фасад офисного павильона ТЕХОТДЕЛ с наружной отделкой" loading="lazy" decoding="async">
+              <span class="case-photo-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Фасад</figcaption>
+          </figure>
+          <figure>
+            <button class="case-photo-button" type="button" data-photo="2" aria-label="Открыть фото: панорамное остекление">
+              <img src="../../images/projects/office-13m/03-ostekleniye.jpg" alt="Панорамное витражное остекление офисного павильона" loading="lazy" decoding="async">
+              <span class="case-photo-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Остекление</figcaption>
+          </figure>
+          <figure>
+            <button class="case-photo-button" type="button" data-photo="3" aria-label="Открыть фото: интерьер офисного павильона">
+              <img src="../../images/projects/office-13m/04-interior.jpg" alt="Внутренняя отделка и интерьер тёплого офисного павильона" loading="lazy" decoding="async">
+              <span class="case-photo-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Интерьер</figcaption>
+          </figure>
+          <figure>
+            <button class="case-photo-button" type="button" data-photo="4" aria-label="Открыть фото: внутренняя отделка павильона">
+              <img src="../../images/projects/office-13m/05-uzly.jpg" alt="Внутренняя отделка офисного павильона: стены из панелей, трековый свет, кондиционер" loading="lazy" decoding="async">
+              <span class="case-photo-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Внутренняя отделка</figcaption>
+          </figure>
+          <figure>
+            <button class="case-photo-button" type="button" data-photo="5" aria-label="Открыть фото: монтаж тёплого пола">
+              <img src="../../images/projects/office-13m/06-teplyi-pol.jpg" alt="Монтаж тёплого пола в офисном павильоне: нагревательные маты" loading="lazy" decoding="async">
+              <span class="case-photo-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Тёплый пол</figcaption>
+          </figure>
+          <figure>
+            <button class="case-photo-button" type="button" data-photo="6" aria-label="Открыть фото: черновой этап отделки">
+              <img src="../../images/projects/office-13m/07-otdelka-etap.jpg" alt="Черновой этап отделки офисного павильона: каркас стен с утеплением, потолок и остекление" loading="lazy" decoding="async">
+              <span class="case-photo-zoom" aria-hidden="true">Открыть фото</span>
+            </button>
+            <figcaption>Черновой этап</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Особенности офисного павильона</h2>
+          <p>Компактный тёплый павильон с большими окнами и голосовым управлением светом и отоплением.</p>
+        </div>
+        <div class="case-feature-grid">
+          <article class="case-feature">
+            <h3>Металлический каркас</h3>
+            <p>Сварная конструкция из профильной трубы сечением 100×100 мм.</p>
+          </article>
+          <article class="case-feature">
+            <h3>Панорамный фасад</h3>
+            <p>Большие витражные окна дают много света.</p>
+          </article>
+          <article class="case-feature">
+            <h3>Утепление и отделка</h3>
+            <p>Минеральная плита в стенах, металлические фасадные панели снаружи и панели ЛДСП внутри.</p>
+          </article>
+          <article class="case-feature">
+            <h3>Тёплый пол и управление</h3>
+            <p>Тёплый пол, голосовое управление светом и отоплением через Алису.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Характеристики и материалы</h2>
+          <p>Основные решения, использованные при строительстве этого офисного павильона.</p>
+        </div>
+        <div class="case-specs">
+          <dl class="spec spec-compact">
+            <div class="spec-row"><dt>Площадь</dt><dd>13 м²</dd></div>
+            <div class="spec-row"><dt>Каркас</dt><dd>Сварной, профильная труба 100×100 мм</dd></div>
+            <div class="spec-row"><dt>Остекление</dt><dd>Витражное панорамное</dd></div>
+            <div class="spec-row"><dt>Стены</dt><dd>Минеральная плита и металлические фасадные панели</dd></div>
+            <div class="spec-row"><dt>Кровля</dt><dd>Ондулин с организованным водостоком</dd></div>
+            <div class="spec-row"><dt>Внутренняя отделка</dt><dd>Панели ЛДСП</dd></div>
+            <div class="spec-row"><dt>Напольное покрытие</dt><dd>Коммерческий кварцвинил</dd></div>
+            <div class="spec-row"><dt>Потолок</dt><dd>Натяжной</dd></div>
+            <div class="spec-row"><dt>Климат</dt><dd>Тёплый пол</dd></div>
+            <div class="spec-row"><dt>Управление</dt><dd>Голосовое управление светом и отоплением через Алису</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Нужен тёплый офисный павильон?</h2>
+          <p>Расскажите, для каких задач нужен павильон, какая площадь нужна и какие рассматриваете остекление и отделку.</p>
+        </div>
+        <div class="case-cta">
+          <a class="btn btn-primary" href="../../index.html#calc">Рассчитать стоимость</a>
+          <a class="btn btn-ghost" href="tel:+79890802249">Позвонить: 8 989 080-22-49</a>
+          <a class="btn btn-ghost" href="https://max.ru/u/f9LHodD0cOLsa9ICoImr2y9E_ojTqd2kcLogcgsM1h9Z8QBLj8oALcKdDjs" target="_blank" rel="noopener" data-max>Написать в Max</a>
+        </div>
+        <div class="case-footer-links">
+          <a href="../../pavilony/index.html">Строительство павильонов</a>
+          <a href="../../terrasy/index.html">Строительство террас</a>
+          <a href="../../navesy/index.html">Строительство навесов</a>
+          <a href="../../verandy/index.html">Строительство веранд</a>
+          <a href="../../index.html#contacts">Контакты</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>© 2023–2026 ООО «ТЕХОТДЕЛ». Строительство павильонов, террас, навесов и веранд в Большом Сочи.</p>
+      <p>Сочи, ул. Гагарина, 72/1 · <a href="tel:+79890802249">8 989 080-22-49</a> · <a href="mailto:Fasterman@mail.ru">Fasterman@mail.ru</a></p>
+    </div>
+  </footer>
+
+  <div class="case-lightbox" id="case-lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фотографий офисного павильона" hidden>
+    <span class="case-lightbox-counter" id="case-lightbox-counter" aria-live="polite"></span>
+    <button class="case-lightbox-btn case-lightbox-close" id="case-lightbox-close" type="button" aria-label="Закрыть просмотр">×</button>
+    <button class="case-lightbox-btn case-lightbox-prev" id="case-lightbox-prev" type="button" aria-label="Предыдущее фото">‹</button>
+    <div class="case-lightbox-stage">
+      <img class="case-lightbox-image" id="case-lightbox-image" src="" alt="">
+    </div>
+    <p class="case-lightbox-caption" id="case-lightbox-caption"></p>
+    <button class="case-lightbox-btn case-lightbox-next" id="case-lightbox-next" type="button" aria-label="Следующее фото">›</button>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+      var gallery = document.getElementById('case-gallery');
+      var lightbox = document.getElementById('case-lightbox');
+      if (!gallery || !lightbox) return;
+
+      var buttons = Array.prototype.slice.call(gallery.querySelectorAll('[data-photo]'));
+      var image = document.getElementById('case-lightbox-image');
+      var caption = document.getElementById('case-lightbox-caption');
+      var counter = document.getElementById('case-lightbox-counter');
+      var closeButton = document.getElementById('case-lightbox-close');
+      var previousButton = document.getElementById('case-lightbox-prev');
+      var nextButton = document.getElementById('case-lightbox-next');
+      var current = 0;
+      var opener = null;
+
+      function show(index) {
+        current = (index + buttons.length) % buttons.length;
+        var button = buttons[current];
+        var thumb = button.querySelector('img');
+        image.src = thumb.currentSrc || thumb.src;
+        image.alt = thumb.alt;
+        caption.textContent = button.parentNode.querySelector('figcaption').textContent;
+        counter.textContent = (current + 1) + ' / ' + buttons.length;
+      }
+
+      function open(index, trigger) {
+        opener = trigger;
+        show(index);
+        lightbox.hidden = false;
+        document.documentElement.classList.add('case-lightbox-open');
+        closeButton.focus();
+      }
+
+      function close() {
+        lightbox.hidden = true;
+        image.removeAttribute('src');
+        document.documentElement.classList.remove('case-lightbox-open');
+        if (opener) opener.focus();
+      }
+
+      buttons.forEach(function (button, index) {
+        button.addEventListener('click', function () { open(index, button); });
+      });
+      closeButton.addEventListener('click', close);
+      previousButton.addEventListener('click', function () { show(current - 1); });
+      nextButton.addEventListener('click', function () { show(current + 1); });
+      lightbox.addEventListener('click', function (event) {
+        if (event.target === lightbox) close();
+      });
+      document.addEventListener('keydown', function (event) {
+        if (lightbox.hidden) return;
+        if (event.key === 'Escape') close();
+        if (event.key === 'ArrowLeft') show(current - 1);
+        if (event.key === 'ArrowRight') show(current + 1);
+      });
+
+      var touchStartX = null;
+      lightbox.addEventListener('touchstart', function (event) {
+        if (event.changedTouches && event.changedTouches.length) touchStartX = event.changedTouches[0].clientX;
+      }, { passive: true });
+      lightbox.addEventListener('touchend', function (event) {
+        if (touchStartX === null || !event.changedTouches || !event.changedTouches.length) return;
+        var delta = event.changedTouches[0].clientX - touchStartX;
+        touchStartX = null;
+        if (Math.abs(delta) > 45) show(current + (delta < 0 ? 1 : -1));
+      }, { passive: true });
+    })();
+  </script>
+
+  <script src="../../data/settings.js?v=7"></script>
+  <script src="../../assets/metrika.js?v=2"></script>
+</body>
+</html>
